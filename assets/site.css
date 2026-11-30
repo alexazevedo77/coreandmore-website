@@ -533,3 +533,15 @@ img.cm-drift{transform:translate3d(0,var(--drift,0px),0) scale(1.1);will-change:
 .cm-principle__icon img[src$="icon-mindful.svg"]{height:87px}
 .cm-principle__icon img[src$="icon-community.svg"]{height:77px}
 .cm-principle__icon img[src$="icon-strength.svg"]{height:99px}
+/* The zones: swipeable carousel on phones */
+.cm-carousel-dots{display:none}
+@media (max-width:649px){
+  .cm-principles__grid[data-cm-carousel]{display:flex;gap:12px;margin:0 -20px;padding:0 20px;border:0;background:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .cm-principles__grid[data-cm-carousel]::-webkit-scrollbar{display:none}
+  .cm-principles__grid[data-cm-carousel] .cm-principle{flex:0 0 82%;scroll-snap-align:start;border:1px solid var(--cm-black);background:var(--cm-white)}
+  .cm-carousel-dots{display:flex;justify-content:center;gap:8px;margin-top:24px}
+  .cm-carousel-dots button{position:relative;width:28px;height:24px;padding:0;border:0;background:none;cursor:pointer}
+  .cm-carousel-dots button:before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--cm-line);transition:background-color .3s ease}
+  .cm-carousel-dots button[aria-current="true"]:before{background:var(--cm-red)}
+  .cm-carousel-dots button:focus-visible{outline:2px solid var(--cm-black);outline-offset:2px}
+}
