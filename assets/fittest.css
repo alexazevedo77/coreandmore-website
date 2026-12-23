@@ -360,3 +360,34 @@ html.ft-anim .ft-cta__ghost[data-ft-wipe].is-in{clip-path:inset(0 0 0 0)}
 
 .ft .ft-wod-tab__name,.ft .ft-phase__label{font-size:15px}
 }
+
+/* 1st edition rounds: discipline, exercise and Regular/Bonus tag per row */
+.ft .ft-wods__count{display:flex;gap:0;margin:0;border:1px solid var(--ft-steel);border-radius:6px}
+.ft .ft-wods__count>div{padding:14px 22px;text-align:center}
+.ft .ft-wods__count>div+div{border-left:1px solid var(--ft-steel)}
+.ft .ft-wods__count dt{color:var(--ft-smoke);font-size:11px;font-weight:600;font-stretch:125%;letter-spacing:.22em;text-transform:uppercase}
+.ft .ft-wods__count dd{margin:6px 0 0;font-style:italic;font-weight:900;font-stretch:125%;font-size:32px;line-height:1}
+.ft .ft-wod-tabs--rounds{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ft .ft-moves--rounds li{grid-template-columns:150px minmax(0,1fr) auto}
+.ft .ft-moves--rounds .ft-move__n{letter-spacing:.18em;text-transform:uppercase;font-size:12px}
+.ft .ft-move__note{display:block;margin-top:4px;color:var(--ft-smoke);font-size:14px}
+.ft .ft-moves--rounds .ft-move__reps{font-size:13px;font-style:normal;font-weight:600;letter-spacing:.18em;color:var(--ft-smoke)}
+.ft .ft-moves--rounds .ft-move--bonus .ft-move__reps{color:var(--ft-red)}
+.ft .ft-moves.is-swapping li:nth-child(4){animation-delay:.15s}
+.ft .ft-moves.is-swapping li:nth-child(5){animation-delay:.2s}
+.ft .ft-moves.is-swapping li:nth-child(6){animation-delay:.25s}
+.ft .ft-moves.is-swapping li:nth-child(7){animation-delay:.3s}
+.ft .ft-moves.is-swapping li:nth-child(8){animation-delay:.35s}
+@media (max-width:999px){
+  .ft .ft-wod-tabs--rounds{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:699px){
+  .ft .ft-wods__count{width:100%}
+  .ft .ft-wods__count>div{flex:1;padding:12px 8px}
+  .ft .ft-wods__count dd{font-size:26px}
+  .ft .ft-wod-tabs--rounds{grid-template-columns:minmax(0,1fr)}
+  .ft .ft-wod-tabs--rounds .ft-wod-tab__name{width:auto}
+  .ft .ft-moves--rounds li{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}
+  .ft .ft-moves--rounds .ft-move__n{grid-column:1 / -1}
+  .ft .ft-moves--rounds .ft-move__reps{grid-column:auto}
+}

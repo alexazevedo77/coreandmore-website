@@ -105,8 +105,12 @@
   var moves = root.querySelector("[data-ft-wod-moves]");
   var cur = 0, std = "rx";
   function renderMoves() {
-    var list = wods[cur][std];
+    var w = wods[cur], list = w.moves || w[std];
     moves.innerHTML = list.map(function (m, k) {
+      if (m.length > 2) {
+        return '<li class="ft-move--' + esc(m[2].toLowerCase()) + '"><span class="ft-move__n">' + esc(m[0]) + '</span><span class="ft-move__name">' + esc(m[1]) +
+          (m[3] ? '<small class="ft-move__note">' + esc(m[3]) + "</small>" : "") + '</span><span class="ft-move__reps">' + esc(m[2]) + "</span></li>";
+      }
       return '<li><span class="ft-move__n">' + (k < 9 ? "0" : "") + (k + 1) + '</span><span class="ft-move__name">' + esc(m[0]) +
         '</span><span class="ft-move__reps">' + esc(m[1]) + "</span></li>";
     }).join("");
@@ -120,9 +124,10 @@
     });
     wodPanel.querySelector("[data-ft-wod-format]").textContent = w.format;
     wodPanel.querySelector("[data-ft-wod-name]").textContent = w.name;
-    wodPanel.querySelector("[data-ft-wod-standards]").textContent = w.standards;
-    wodPanel.querySelector("[data-ft-wod-scoring]").textContent = w.scoring;
-    wodPanel.querySelector("[data-ft-wod-stimulus]").textContent = w.stimulus;
+    [["about", w.about], ["disciplines", w.disciplines], ["scoring", w.scoring], ["standards", w.standards], ["stimulus", w.stimulus]].forEach(function (f) {
+      var el = wodPanel.querySelector("[data-ft-wod-" + f[0] + "]");
+      if (el && f[1] != null) el.textContent = f[1];
+    });
     renderMoves();
     swap(wodPanel);
   }
